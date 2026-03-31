@@ -1,0 +1,1061 @@
+/* =========================================
+   Seongji Church - Premium Stylesheet
+   ========================================= */
+
+/* Typography Imports */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+/* CSS Variables & Tokens */
+:root {
+    --primary: #1a365d;         /* Deep Navy - Trust and Holiness */
+    --primary-light: #2b528b;
+    --secondary: #dfa854;       /* Soft Gold/Yellow - Warmth and Light */
+    --secondary-hover: #c69446;
+    
+    --text-main: #334155;
+    --text-light: #64748b;
+    --bg-white: #ffffff;
+    --bg-slate: #f8fafc;
+    --bg-dark: #0f172a;         /* For footers/dark sections */
+
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-gold: 0 10px 25px -5px rgba(223, 168, 84, 0.3);
+
+    --font-kr: 'Noto Sans KR', sans-serif;
+    --font-en: 'Playfair Display', serif;
+}
+
+/* Reset & Base HTML */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-kr);
+    color: var(--text-main);
+    background-color: var(--bg-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Base Classes */
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.text-center { text-align: center; }
+.text-primary { color: var(--primary) !important; }
+.text-white { color: var(--bg-white) !important; }
+.mt-4 { margin-top: 2rem; }
+
+.dark-bg { background-color: var(--bg-dark); color: #fff; }
+.light-gray-bg { background-color: var(--bg-slate); }
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Section Header Tokens */
+.section-badge {
+    font-family: var(--font-en);
+    color: var(--secondary);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.title-underline {
+    height: 3px;
+    width: 60px;
+    background-color: var(--secondary);
+    margin-bottom: 3rem;
+}
+.title-underline.center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Navigation Menu */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: transparent;
+    padding: 1.5rem 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar.scrolled .logo,
+.navbar.scrolled .nav-links a {
+    color: var(--primary);
+}
+
+.navbar.scrolled .hamburger .bar {
+    background-color: var(--primary);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-kr);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    font-size: 1.05rem;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after,
+.nav-links a:hover {
+    width: 100%;
+    color: var(--secondary);
+}
+
+/* Hamburger Menu (Mobile) */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1001; /* Above mobile menu */
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: var(--transition);
+    border-radius: 2px;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    z-index: -1;
+    transform: scale(1.05); /* Slight scale to prevent white edges during bounce */
+    animation: slowZoom 20s ease-out infinite alternate;
+}
+
+.hero-content {
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+}
+
+.highlight-text {
+    color: var(--secondary);
+    font-family: var(--font-en);
+    font-style: italic;
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    opacity: 0.9;
+}
+
+.quick-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.quick-btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 30px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: none; /* remove inheritance */
+}
+
+.stun-btn {
+    background-color: var(--secondary);
+    color: var(--primary);
+    box-shadow: var(--shadow-gold);
+}
+
+.stun-btn:hover {
+    background-color: var(--secondary-hover);
+    transform: translateY(-3px);
+}
+
+.outline-btn {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.outline-btn:hover {
+    background: #fff;
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.text-btn {
+    color: #fff;
+}
+.text-btn:hover {
+    color: var(--secondary);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+    opacity: 0.7;
+}
+
+/* Worship Service Section */
+.worship-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+}
+
+.theme-card {
+    padding: 2.5rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.theme-card h3 {
+    font-family: var(--font-en);
+    font-size: 1.2rem;
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+    margin-top: 1rem;
+}
+
+.theme-icon {
+    font-size: 3rem;
+    opacity: 0.2;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.theme-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+.theme-verse {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.schedule-container {
+    padding: 2rem;
+    overflow-x: auto;
+}
+
+.worship-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.worship-table th {
+    padding: 1rem;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.worship-table td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.table-category {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.time-col {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.highlight-row {
+    background-color: rgba(223, 168, 84, 0.05); /* Slight gold tint */
+}
+
+.badge {
+    background: var(--secondary);
+    color: var(--primary);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+/* Worship Order List */
+.worship-order-container {
+    padding: 2.5rem;
+    background: #fff;
+    margin-top: 2rem;
+}
+
+.order-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--bg-slate);
+    padding-bottom: 1.5rem;
+}
+
+.order-header h3 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.order-header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.order-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.order-item {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.order-step {
+    flex: 0 0 120px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.dot-leader {
+    flex: 1;
+    border-bottom: 1px dotted #cbd5e1;
+    margin: 0 1rem;
+    position: relative;
+    top: -4px;
+}
+
+.order-content-text {
+    flex: 0 0 auto;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.order-content-text.highlight {
+    color: var(--secondary-hover);
+}
+
+/* Pastoral Section */
+.pastor-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+}
+
+.pastor-image-wrapper {
+    position: relative;
+}
+
+.pastor-img {
+    border-radius: var(--radius-md);
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--shadow-xl);
+}
+
+.image-accent {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--secondary);
+    border-radius: var(--radius-md);
+    z-index: 1;
+}
+
+.pastor-quote {
+    font-family: var(--font-en);
+    font-size: 1.8rem;
+    color: var(--secondary);
+    font-style: italic;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+}
+.pastor-quote i {
+    font-size: 1rem;
+    vertical-align: top;
+    opacity: 0.5;
+    margin-right: 0.5rem;
+}
+
+.pastor-name {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+.pastor-name strong {
+    color: var(--secondary);
+}
+
+.pastor-bio {
+    color: #94a3b8;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.vision-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.vision-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: var(--secondary);
+}
+
+.vision-icon {
+    font-size: 2rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
+.vision-card h4 {
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+.vision-card p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* Gallery / Community Section */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    grid-auto-rows: 250px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26, 54, 93, 0.8) 0%, transparent 100%);
+    opacity: 0;
+    transition: var(--transition);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay span {
+    color: #fff;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.info-tile {
+    background-color: var(--bg-white);
+    padding: 2rem;
+}
+.news-list-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.news-list-container h3 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--bg-slate);
+    padding-bottom: 0.5rem;
+}
+.church-news {
+    overflow-y: auto;
+    flex: 1;
+}
+.church-news li {
+    padding: 0.8rem 0;
+    border-bottom: 1px dashed var(--bg-slate);
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+.church-news li::before {
+    content: '•';
+    color: var(--secondary);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Location Section */
+.location-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.info-card {
+    background: var(--bg-white);
+    padding: 2.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+}
+
+.info-card h3 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.4rem;
+}
+
+.address-text {
+    font-style: normal;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+    padding-left: 2.5rem;
+}
+
+.transit-list li {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.transit-list i {
+    font-size: 1.5rem;
+    color: var(--secondary);
+    background: rgba(223, 168, 84, 0.1);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.transit-list strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+}
+
+.transit-list p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.gold-border {
+    border: 2px solid var(--secondary);
+    background-color: var(--bg-white);
+}
+
+.offering-box {
+    padding: 2rem;
+    border-radius: var(--radius-sm);
+}
+
+.offering-desc {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.account-details {
+    background: var(--bg-slate);
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.contact-box p {
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+.contact-box strong {
+    color: var(--primary);
+}
+
+/* Floating Action Button (Kakao) */
+.floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #FEE500;
+    color: #3C1E1E;
+    padding: 15px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    font-weight: 700;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-btn i {
+    font-size: 1.5rem;
+}
+
+.floating-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    color: #3C1E1E;
+}
+
+.btn-text {
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary);
+    color: rgba(255,255,255,0.7);
+    padding: 4rem 0;
+    border-top: 5px solid var(--secondary);
+}
+
+.footer-logo {
+    color: var(--secondary);
+    font-family: var(--font-kr);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.footer p {
+    margin-bottom: 0.5rem;
+}
+
+.copyright {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    opacity: 0.5;
+}
+
+.order-content-text.clickable {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    background: rgba(223, 168, 84, 0.1);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+}
+
+.order-content-text.clickable:hover {
+    color: var(--primary);
+    background: rgba(223, 168, 84, 0.3);
+    transform: translateY(-2px);
+}
+
+.small-icon {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* =========================================
+   Modals
+   ========================================= */
+
+.worship-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.worship-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.worship-modal .modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.worship-modal.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--bg-slate);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--primary);
+    color: #fff;
+}
+
+.modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 2rem;
+    overflow-y: auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-main);
+    background: #fafafa;
+    white-space: pre-line;
+}
+
+/* =========================================
+   Animations 
+   ========================================= */
+
+/* Initialize state */
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+.slide-up { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Animation active state classes (triggered by JS) */
+.visible { opacity: 1; transform: translateY(0); }
+
+/* Staggered Children Animation */
+.stagger-container.visible > * {
+    opacity: 0;
+    animation: staggerFadeIn 0.8s forwards ease-out;
+}
+
+.stagger-container > *:nth-child(1) { animation-delay: 0.2s; }
+.stagger-container > *:nth-child(2) { animation-delay: 0.4s; }
+.stagger-container > *:nth-child(3) { animation-delay: 0.6s; }
+.stagger-container > *:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes staggerFadeIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slowZoom {
+    0% { transform: scale(1.05); }
+    100% { transform: scale(1.0); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+    40% { transform: translateY(-20px) translateX(-50%); }
+    60% { transform: translateY(-10px) translateX(-50%); }
+}
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+
+@media (max-width: 992px) {
+    .worship-grid, .pastor-content, .location-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        flex-direction: column;
+        background-color: var(--primary);
+        width: 100%;
+        height: 100vh;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        justify-content: center;
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links a {
+        font-size: 1.5rem;
+    }
+
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .vision-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .floating-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+    .btn-text {
+        display: none; /* Icon only on mobile */
+    }
+
+    /* Worship Order Mobile */
+    .worship-order-container {
+        padding: 1.5rem;
+    }
+    
+    .order-item {
+        display: block;
+        margin-bottom: 1.2rem;
+        border-bottom: 1px dashed var(--bg-slate);
+        padding-bottom: 0.8rem;
+    }
+    
+    .order-step {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-size: 0.9rem;
+        color: var(--primary);
+        font-weight: 700;
+    }
+    
+    .dot-leader {
+        display: none;
+    }
+    
+    .order-content-text {
+        display: inline-block;
+        font-size: 1.05rem;
+    }
+    
+    .worship-modal .modal-content {
+        max-height: 90vh;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+        font-size: 1rem;
+    }
+}

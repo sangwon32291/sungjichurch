@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="성지교회 - 말씀의 은혜가 강물처럼 흐르는 곳">
+    <title>말씀의 은혜가 강물처럼 흐르는 성지교회</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-church"></i> 성지교회
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">홈</a></li>
+                <li><a href="#worship">예배안내</a></li>
+                <li><a href="#pastor">목회자소개</a></li>
+                <li><a href="#gallery">갤러리</a></li>
+                <li><a href="#location">오시는길</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating KakaoTalk Button -->
+    <a href="https://pf.kakao.com/" target="_blank" class="floating-btn kakao-btn" title="실시간 성지교회 상담">
+        <i class="fa-solid fa-comment"></i>
+        <span class="btn-text">처음 오시나요?</span>
+    </a>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero fade-in">
+        <div class="hero-bg" style="background-image: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)), url('images/church_hero.png');"></div>
+        <div class="hero-content container slide-up">
+            <h1 class="hero-title">말씀의 은혜가<br/> <span class="highlight-text">강물처럼 흐르는</span> 성지교회</h1>
+            <p class="hero-subtitle">하나님의 사랑과 진리가 언제나 함께하는 따뜻한 공동체입니다.</p>
+            
+            <div class="quick-links stagger-container">
+                <a href="#worship" class="quick-btn stun-btn"><i class="fa-solid fa-clock"></i> 예배 안내</a>
+                <a href="#location" class="quick-btn outline-btn"><i class="fa-solid fa-map-location-dot"></i> 오시는 길</a>
+                <a href="#bulletin" class="quick-btn text-btn"><i class="fa-solid fa-book-open"></i> 온라인 주보 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fa-solid fa-chevron-down fade-in"></i>
+        </div>
+    </header>
+
+    <!-- Worship Service Section -->
+    <section id="worship" class="worship-section section-padding">
+        <div class="container">
+            <div class="section-header slide-up">
+                <p class="section-badge">Worship Service</p>
+                <h2 class="section-title">예배 및 모임 안내</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="worship-grid fade-in">
+                <!-- Theme of the week card (dynamic content) -->
+                <div class="theme-card glass-card">
+                    <div class="theme-icon"><i class="fa-solid fa-dove"></i></div>
+                    <h3>한 주의 주제 말씀</h3>
+                    <div class="theme-content">
+                        <h4 id="weekly-theme" class="theme-title">말씀을 불러오는 중...</h4>
+                        <p id="weekly-verse" class="theme-verse"></p>
+                    </div>
+                </div>
+
+                <!-- Worship Schedule Table -->
+                <div class="schedule-container glass-card">
+                    <table class="worship-table">
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>예배 명칭</th>
+                                <th>시간</th>
+                                <th>장소</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="table-category">주일</td>
+                                <td><strong>주일 대예배</strong></td>
+                                <td class="time-col">오전 11:00</td>
+                                <td>본당</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td class="table-category">주일</td>
+                                <td><strong>주일 찬양 예배</strong> <span class="badge">권장</span></td>
+                                <td class="time-col">오후 2:00</td>
+                                <td>본당</td>
+                            </tr>
+                            <tr>
+                                <td class="table-category">주중</td>
+                                <td>수요 기도회 <span class="badge">권장</span></td>
+                                <td class="time-col">오후 7:30</td>
+                                <td>본당</td>
+                            </tr>
+                            <tr>
+                                <td class="table-category">매일</td>
+                                <td>새벽 기도회 <span class="badge">권장</span></td>
+                                <td class="time-col">오전 5:00</td>
+                                <td>소예배실</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Weekly Worship Order (Dynamic) -->
+            <div id="bulletin" class="worship-order-container glass-card fade-in mt-4">
+                <div class="order-header">
+                    <h3><i class="fa-solid fa-list-ol"></i> 주일 대예배 순서</h3>
+                    <p>이번 주 찬양 및 말씀 (Antigravity에서 매주 업데이트)</p>
+                </div>
+                <div class="order-content-layout">
+                    <ul class="order-list" id="worship-order-list">
+                        <!-- Loaded dynamically from data.js -->
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pastoral Staff Section -->
+    <section id="pastor" class="pastor-section section-padding dark-bg">
+        <div class="container">
+            <div class="section-header slide-up text-center">
+                <p class="section-badge">Pastoral Staff</p>
+                <h2 class="section-title text-white">목회자 소개</h2>
+                <div class="title-underline center"></div>
+            </div>
+
+            <div class="pastor-content slide-up">
+                <div class="pastor-image-wrapper">
+                    <img src="images/pastor.png" alt="윤효석 담임목사" class="pastor-img">
+                    <div class="image-accent"></div>
+                </div>
+                
+                <div class="pastor-info">
+                    <blockquote class="pastor-quote">
+                        <i class="fa-solid fa-quote-left"></i>
+                        하나님의 사랑이 가득한 성지교회 방문을 환영합니다.
+                    </blockquote>
+                    <h3 class="pastor-name">담임목사 <strong>윤효석</strong></h3>
+                    <p class="pastor-bio">
+                        하나님의 말씀을 바르게 선포하고, 성도들의 삶 속에 예수 그리스도의 흔적이 나타나기를 기도하며 목회하고 있습니다. 상처입은 영혼들이 치유 받고 회복되는 생명력 넘치는 제단이 바로 성지교회입니다.
+                    </p>
+
+                    <div class="vision-grid stagger-container">
+                        <div class="vision-card">
+                            <i class="fa-solid fa-earth-americas vision-icon"></i>
+                            <h4>선교 (Mission)</h4>
+                            <p>땅 끝까지 복음을 전하는 교회</p>
+                        </div>
+                        <div class="vision-card">
+                            <i class="fa-solid fa-graduation-cap vision-icon"></i>
+                            <h4>교육 (Education)</h4>
+                            <p>다음 세대를 세우는 말씀 교육</p>
+                        </div>
+                        <div class="vision-card">
+                            <i class="fa-solid fa-hands-holding-heart vision-icon"></i>
+                            <h4>봉사 (Service)</h4>
+                            <p>이웃에게 사랑을 나누고 실천</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-header slide-up">
+                <p class="section-badge">Gallery & Community</p>
+                <h2 class="section-title">따뜻한 교제와 나눔</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="gallery-grid stagger-container">
+                <div class="gallery-item fade-in">
+                    <img src="images/sanctuary.png" alt="본당 예배 모습" />
+                    <div class="gallery-overlay">
+                        <span>은혜로운 주일 대예배</span>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="images/gathering.png" alt="소모임" />
+                    <div class="gallery-overlay">
+                        <span>기쁨이 넘치는 소그룹 모임</span>
+                    </div>
+                </div>
+                <div class="gallery-item info-tile fade-in">
+                    <div class="news-list-container">
+                        <h3><i class="fa-solid fa-newspaper"></i> 금주 교회 소식</h3>
+                        <ul id="news-list" class="church-news">
+                            <!-- JS loads this -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Info Section -->
+    <section id="location" class="location-section section-padding light-gray-bg">
+        <div class="container">
+            <div class="section-header slide-up text-center">
+                <p class="section-badge">Location & Guide</p>
+                <h2 class="section-title">오시는 길 및 안내</h2>
+                <div class="title-underline center"></div>
+            </div>
+
+            <div class="location-grid fade-in">
+                <!-- Location Details (Left) -->
+                <div class="info-card text-info">
+                    <h3><i class="fa-solid fa-location-dot text-primary"></i> 오시는 길</h3>
+                    <address class="address-text">
+                        <strong>서울특별시 강서구 양천로26길 66</strong> <br/>
+                        (지번: 방화동) 성지교회
+                    </address>
+                    
+                    <ul class="transit-list">
+                        <li>
+                            <i class="fa-solid fa-train-subway"></i>
+                            <div>
+                                <strong>지하철</strong>
+                                <p>5호선 방화역 2번 출구에서 도보 약 10분 내외</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-bus"></i>
+                            <div>
+                                <strong>버스</strong>
+                                <p>방화사거리 또는 성지교회 인근 정류장 하차</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-square-parking"></i>
+                            <div>
+                                <strong>주차 안내</strong>
+                                <p>교회 내 전용 주차 공간 마련, 만차 시 인근 공영주차장 이용 안내</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="contact-box mt-4">
+                        <h3><i class="fa-solid fa-phone"></i> 연락처</h3>
+                        <p><strong>사무실:</strong> 02-123-4567</p>
+                        <p><strong>이메일:</strong> info@seongjichurch.org</p>
+                    </div>
+                </div>
+
+                <!-- Kakao Map (Right) -->
+                <div class="info-card map-container">
+                    <h3><i class="fa-solid fa-map text-primary"></i> 지도 안내</h3>
+                    <div class="kakao-map-wrapper" style="margin-top: 1rem;">
+                        <a href="https://map.kakao.com/?urlX=460432&urlY=1131151&urlLevel=1&map_type=TYPE_MAP&map_hybrid=false" target="_blank"><img src="https://staticmap.kakao.com/map/mapservice?FORMAT=PNG&SCALE=0.625&MX=460432&MY=1131151&S=0&IW=504&IH=310&LANG=0&COORDSTM=WCONGNAMUL&logo=kakao_logo" style="border:1px solid #ccc; max-width: 100%; height: auto; width: 100%; border-radius: 8px 8px 0 0; display: block;"></a>
+                        <div class="hide" style="overflow:hidden;padding:10px 15px;border:1px solid #dfdfdf;border-top:none;border-color:rgba(0,0,0,.1);border-radius:0 0 8px 8px;background-color:#f9f9f9;width:100%;box-sizing:border-box;">
+                            <strong style="float: left;"><img src="https://t1.kakaocdn.net/localimg/localimages/07/2018/pc/common/logo_kakaomap.png" width="72" height="16" alt="카카오맵"></strong>
+                            <div style="float: right;position:relative">
+                                <a style="font-size:13px;text-decoration:none;float:left;height:15px;padding-top:1px;line-height:15px;color:#000;font-weight:bold;" target="_blank" href="https://map.kakao.com/?urlX=460432&urlY=1131151&urlLevel=1&map_type=TYPE_MAP&map_hybrid=false">지도 크게 보기</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-actions" style="margin-top: 1.5rem;">
+                        <button type="button" onclick="findRouteToChurch()" class="quick-btn stun-btn" style="width: 100%; justify-content: center; padding: 1rem; font-size: 1.1rem; border-radius: 12px; font-weight: 700; border: none; font-family: inherit; cursor: pointer;">
+                            <i class="fa-solid fa-location-arrow"></i> 현재 위치에서 길찾기 (카카오맵)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offering Info (Bottom Full Width) -->
+            <div class="offering-box glass-card gold-border fade-in mt-4" style="max-width: 900px; margin-left: auto; margin-right: auto; text-align: center;">
+                <h3><i class="fa-solid fa-hand-holding-dollar"></i> 온라인 성미 / 헌금 안내</h3>
+                <p class="offering-desc">마음을 담은 예물을 하나님께 드립니다. 온라인 송금 시 본인 이름 및 헌금 종류(예: 홍길동십일조)를 꼭 기재해 주시기 바랍니다.</p>
+                <div class="account-details" id="offering-info" style="display: inline-block; text-align: left; padding: 1.5rem 3rem;">
+                    <!-- Loaded from data.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content text-center">
+            <h2 class="footer-logo"><i class="fa-solid fa-church"></i> 성지교회</h2>
+            <p>대한예수교장로회 성지교회 | 담임목사 윤효석</p>
+            <p>서울특별시 강서구 양천로26길 66</p>
+            <p class="copyright">&copy; 2026 Seongji Church. All Rights Reserved. Built with Antigravity.</p>
+        </div>
+    </footer>
+
+    <!-- Worship Detail Modal -->
+    <div class="worship-modal" id="worship-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">상세 보기</h3>
+                <button class="modal-close" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Data will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
